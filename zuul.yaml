@@ -1,0 +1,3 @@
+- project:
+    templates:
+      - dci-rpm-build-and-publish-template-el8+
