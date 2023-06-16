@@ -1,5 +1,16 @@
+---
+# Copyright (c) Ansible Project
+# GNU General Public License v3.0+ (see LICENSES/GPL-3.0-or-later.txt or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # General
 redis_packages:
+  Alpine:
+  - redis
+  Archlinux:
+  - redis
+  Debian:
+  - redis-server
   Ubuntu:
   - redis-server
   openSUSE Leap:
@@ -12,6 +23,9 @@ redis_packages:
   - redis
 
 redis_bin:
+  Alpine: /usr/bin/redis-server
+  Archlinux: /usr/bin/redis-server
+  Debian: /usr/bin/redis-server
   Ubuntu: /usr/bin/redis-server
   openSUSE Leap: /usr/sbin/redis-server
   Fedora: /usr/bin/redis-server
