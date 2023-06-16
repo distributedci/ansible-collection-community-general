@@ -1,7 +1,12 @@
+---
 ####################################################################
 # WARNING: These are designed specifically for Ansible tests       #
 # and should not be used as examples of how to write Ansible roles #
 ####################################################################
+
+# Copyright (c) Ansible Project
+# GNU General Public License v3.0+ (see LICENSES/GPL-3.0-or-later.txt or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
 
 # TODO: Our current implementation does not handle SMTP authentication
 
@@ -10,7 +15,7 @@
   pip:
     name: smtpd-tls
     state: present
-  ignore_errors: yes
+  ignore_errors: true
   register: smtpd_tls
 
 - name: Install test smtpserver
@@ -65,7 +70,7 @@
     body: Test body 4
     attach: /etc/group
     secure: starttls
-  ignore_errors: yes
+  ignore_errors: true
   register: starttls_support
 
 # NOTE: This might fail if smtpd-tls is missing or python 2.7.8 or older is used
@@ -78,7 +83,7 @@
     body: Test body 5
     attach: /etc/group
     secure: always
-  ignore_errors: yes
+  ignore_errors: true
   register: tls_support
 
 - fail:
