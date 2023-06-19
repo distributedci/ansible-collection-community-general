@@ -16,6 +16,24 @@
       "message": "Fred, Is the goal to use a newer version of the collection in the DCI repo, that takes precedence to the 7.0.0-1 provided by epel? Then updates won\u0027t break right?",
       "revId": "4646690e12c76f74844cdaa72d9db5d15aaa179d",
       "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e31c7d_89c1ae3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20
+      },
+      "writtenOn": "2023-06-19T16:20:51Z",
+      "side": 1,
+      "message": "yes that\u0027s the goal.",
+      "parentUuid": "31a91701_915491ca",
+      "revId": "4646690e12c76f74844cdaa72d9db5d15aaa179d",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
     }
   ]
 }
