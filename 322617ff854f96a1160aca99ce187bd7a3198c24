@@ -1,0 +1,9 @@
+Verified+2: Zuul CI <zuul@softwarefactory-project.io>
+Verified+1: dci-ci-bot <dci-ci-bot@redhat.com>
+Code-Review+2: Guillaume Vincent <gvincent@redhat.com>
+Workflow+1: Guillaume Vincent <gvincent@redhat.com>
+Submitted-by: Zuul CI <zuul@softwarefactory-project.io>
+Submitted-at: Tue, 31 Oct 2023 17:58:11 +0000
+Reviewed-on: https://softwarefactory-project.io/r/c/ansible-collection-community-general/+/29989
+Project: ansible-collection-community-general
+Branch: refs/heads/master
