@@ -36,8 +36,8 @@ options:
     state:
         description:
             - State of the identity provider.
-            - On C(present), the identity provider will be created if it does not yet exist, or updated with the parameters you provide.
-            - On C(absent), the identity provider will be removed if it exists.
+            - On V(present), the identity provider will be created if it does not yet exist, or updated with the parameters you provide.
+            - On V(absent), the identity provider will be removed if it exists.
         default: 'present'
         type: str
         choices:
@@ -120,16 +120,16 @@ options:
 
     provider_id:
         description:
-            - Protocol used by this provider (supported values are C(oidc) or C(saml)).
+            - Protocol used by this provider (supported values are V(oidc) or V(saml)).
         aliases:
             - providerId
         type: str
 
     config:
         description:
-            - Dict specifying the configuration options for the provider; the contents differ depending on the value of I(providerId).
-              Examples are given below for C(oidc) and C(saml). It is easiest to obtain valid config values by dumping an already-existing
-              identity provider configuration through check-mode in the I(existing) field.
+            - Dict specifying the configuration options for the provider; the contents differ depending on the value of O(provider_id).
+              Examples are given below for V(oidc) and V(saml). It is easiest to obtain valid config values by dumping an already-existing
+              identity provider configuration through check-mode in the RV(existing) field.
         type: dict
         suboptions:
             hide_on_login_page:
@@ -271,7 +271,8 @@ options:
 
             config:
                 description:
-                    - Dict specifying the configuration options for the mapper; the contents differ depending on the value of I(identityProviderMapper).
+                    - Dict specifying the configuration options for the mapper; the contents differ depending on the value of
+                      O(mappers[].identityProviderMapper).
                 type: dict
 
 extends_documentation_fragment:
@@ -541,10 +542,14 @@ def main():
                     old_mapper = dict()
             new_mapper = old_mapper.copy()
             new_mapper.update(change)
-            if new_mapper != old_mapper:
-                if changeset.get('mappers') is None:
-                    changeset['mappers'] = list()
-                changeset['mappers'].append(new_mapper)
+
+            if changeset.get('mappers') is None:
+                changeset['mappers'] = list()
+            # eventually this holds all desired mappers, unchanged, modified and newly added
+            changeset['mappers'].append(new_mapper)
+
+        # ensure idempotency in case module.params.mappers is not sorted by name
+        changeset['mappers'] = sorted(changeset['mappers'], key=lambda x: x.get('id') if x.get('name') is None else x['name'])
 
     # Prepare the desired values using the existing values (non-existence results in a dict that is save to use as a basis)
     desired_idp = before_idp.copy()
@@ -611,10 +616,17 @@ def main():
             # do the update
             desired_idp = desired_idp.copy()
             updated_mappers = desired_idp.pop('mappers', [])
+            original_mappers = list(before_idp.get('mappers', []))
+
             kc.update_identity_provider(desired_idp, realm)
             for mapper in updated_mappers:
                 if mapper.get('id') is not None:
-                    kc.update_identity_provider_mapper(mapper, alias, realm)
+                    # only update existing if there is a change
+                    for i, orig in enumerate(original_mappers):
+                        if mapper['id'] == orig['id']:
+                            del original_mappers[i]
+                            if mapper != orig:
+                                kc.update_identity_provider_mapper(mapper, alias, realm)
                 else:
                     if mapper.get('identityProviderAlias') is None:
                         mapper['identityProviderAlias'] = alias

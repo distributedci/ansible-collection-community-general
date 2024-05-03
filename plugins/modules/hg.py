@@ -43,8 +43,7 @@ options:
         type: str
     force:
         description:
-            - Discards uncommitted changes. Runs C(hg update -C).  Prior to
-              1.9, the default was C(true).
+            - Discards uncommitted changes. Runs C(hg update -C).
         type: bool
         default: false
     purge:
@@ -54,12 +53,12 @@ options:
         default: false
     update:
         description:
-            - If C(false), do not retrieve new revisions from the origin repository
+            - If V(false), do not retrieve new revisions from the origin repository
         type: bool
         default: true
     clone:
         description:
-            - If C(false), do not clone the repository if it does not exist locally.
+            - If V(false), do not clone the repository if it does not exist locally.
         type: bool
         default: true
     executable:
