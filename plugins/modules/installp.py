@@ -32,7 +32,7 @@ options:
   name:
     description:
     - One or more packages to install or remove.
-    - Use C(all) to install all packages available on informed C(repository_path).
+    - Use V(all) to install all packages available on informed O(repository_path).
     type: list
     elements: str
     required: true
@@ -133,7 +133,7 @@ def _check_new_pkg(module, package, repository_path):
 def _check_installed_pkg(module, package, repository_path):
     """
     Check the package on AIX.
-    It verifies if the package is installed and informations
+    It verifies if the package is installed and information
 
     :param module: Ansible module parameters spec.
     :param package: Package/fileset name.

@@ -2,7 +2,7 @@
 %global collection_name general
 
 Name:           ansible-collection-%{collection_namespace}-%{collection_name}
-Version:        7.0.1
+Version:        8.6.6
 Release:        1.VERS%{?dist}
 Summary:        Modules and plugins supported by Ansible community
 
@@ -84,6 +84,12 @@ rm -vr %{buildroot}%{ansible_collection_files}/%{collection_name}/tests
 %{ansible_collection_files}
 
 %changelog
+* Thu Oct 17 2024 Tony Garcia <tonyg@redhat.com> 8.6.6-1
+- New Upstream release
+
+* Fri May 03 2024 Frederic Lepied <flepied@redhat.com> 8.6.0-1
+- New Upstream release
+
 * Fri Jun 16 2023 Frederic Lepied <flepied@redhat.com> 7.0.1-1
 - update to 7.0.1
 
