@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "48c0a358f637736d91c6da0734746f5a7c9037c0",
       "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e836ae_b628937d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 667
+      },
+      "writtenOn": "2024-10-25T20:07:33Z",
+      "side": 1,
+      "message": "Can\u0027t use community.general v8 with ansible 2.9 any longer because it was dropped the support for it:\n\nhttps://github.com/ansible-collections/community.general/blob/stable-8/CHANGELOG.rst#breaking-changes--porting-guide\n\nversion module util - remove fallback for ansible-core 2.11. All modules and plugins that do version collections no longer work with ansible-core 2.11 (#7269).\n\nhttps://github.com/ansible-collections/community.general/pull/7269/files#diff-2819b0fae190750e0bc9c5b7ce286c24c46ac92e6c2c18109f147f7fd2545cfc\n\n\nThe last job failed because of that reason:\n\n\nTASK [redhatci.ocp.installer : Power Off via Redfish]\n1s\n\ntask path: /usr/share/ansible/collections/ansible_collections/redhatci/ocp/roles/installer/tasks/59_power_off_cluster_servers.yml:66\nAn exception occurred during task execution. To see the full traceback, use -vvv. The error was: ValueError: ansible_collections.community.general.plugins.module_utils.version.__spec__ is None\nfatal: [provisioner.cluster1.dfwt5g.lab]: FAILED! \u003d\u003e {\"msg\": \"Unexpected failure during module execution.\", \"stdout\": \"\"}",
+      "revId": "48c0a358f637736d91c6da0734746f5a7c9037c0",
+      "serverId": "6c1dc8ef-8b94-40e4-bd83-c2359d45ecc0"
     }
   ]
 }
